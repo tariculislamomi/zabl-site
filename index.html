@@ -163,13 +163,13 @@
     }
 
     .nav-container {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 12px 28px;
+      padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
     .brand {
       display: flex;
@@ -179,9 +179,9 @@
       flex-shrink: 0;
     }
     .brand img {
-      height: 44px;
+      height: 42px;
       width: auto;
-      max-width: 180px;
+      max-width: 165px;
       object-fit: contain;
       filter: drop-shadow(0 0 8px rgba(201,168,106,0.25));
       transition: height 0.25s ease;
@@ -190,23 +190,27 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 16px;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
     .nav-link {
       color: var(--text-main);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       transition: color 0.25s ease;
       position: relative;
       padding: 8px 0;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .nav-link:hover { color: var(--gold); }
 
     /* Mega Dropdown */
-    .dropdown { position: relative; }
+    .dropdown { position: relative; flex-shrink: 0; }
     .mega-menu {
       position: absolute;
       top: 100%;
@@ -242,6 +246,7 @@
       text-decoration: none;
       color: var(--text-main);
       font-size: 0.84rem;
+      white-space: nowrap;
       transition: background 0.2s ease, transform 0.2s ease;
     }
     .mega-item:hover {
@@ -255,11 +260,12 @@
       border-radius: 6px;
       object-fit: cover;
       border: 1px solid rgba(201,168,106,0.3);
+      flex-shrink: 0;
     }
 
     .header-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       flex-shrink: 0;
     }
@@ -268,11 +274,11 @@
       background: linear-gradient(135deg, var(--gold) 0%, #9E7D41 100%);
       color: var(--on-gold);
       border: none;
-      padding: 11px 22px;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
@@ -281,6 +287,7 @@
       align-items: center;
       gap: 8px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     html[data-theme="light"] .btn-gold {
       background: linear-gradient(135deg, #8A6A2E 0%, #74561F 100%);
@@ -293,11 +300,11 @@
       background: transparent;
       color: var(--gold-light);
       border: 1px solid var(--gold);
-      padding: 11px 22px;
+      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
@@ -306,6 +313,7 @@
       align-items: center;
       gap: 8px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-outline:hover {
       background: var(--gold-dim);
@@ -314,8 +322,8 @@
 
     .theme-btn,
     .menu-toggle {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -1082,8 +1090,15 @@
       border-color: var(--gold);
     }
 
+    /* Keep desktop nav on one line on medium-wide screens */
+    @media (max-width: 1220px) {
+      nav { gap: 11px; }
+      .nav-link { font-size: 0.69rem; letter-spacing: 0.04em; }
+      .btn-gold, .btn-outline { padding: 9px 14px; font-size: 0.7rem; }
+    }
+
     /* Mobile & Tablet Responsive */
-    @media (max-width: 960px) {
+    @media (max-width: 1060px) {
       .sub-header-inner {
         padding: 6px 12px;
         justify-content: flex-start;
@@ -1233,12 +1248,15 @@
     </div>
 
     <div class="nav-container">
-      <a href="#home" class="brand" aria-label="Z. A Business Limited — Home">
+      <a href="./index.html" class="brand" aria-label="Z. A Business Limited — Home">
         <img src="https://zablbd.com/uploads/header/logo_1733988898_5.png" alt="Z. A Business Limited Logo" />
       </a>
 
       <nav>
-        <a href="#about" class="nav-link">About</a>
+        <a href="./about.html" class="nav-link">About</a>
+        <a href="./why-zabl.html" class="nav-link">Why ZABL</a>
+        <a href="./mission-vision.html" class="nav-link">Mission &amp; Vision</a>
+        <a href="./managements.html" class="nav-link">Management</a>
         <div class="dropdown">
           <a href="#products" class="nav-link">Our Products ▾</a>
           <div class="mega-menu">
@@ -1253,8 +1271,9 @@
             <a href="#products" class="mega-item" data-filter="All"><img src="https://zablbd.com/uploads/product/33.jpg" alt="All Products" />View All</a>
           </div>
         </div>
-        <a href="#factory" class="nav-link">Factory</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="./sustainability.html" class="nav-link">Sustainability</a>
+        <a href="./profile.html" class="nav-link">Profile</a>
+        <a href="./contact.html" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -1262,7 +1281,7 @@
           <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Profile PDF</a>
+        <a href="./assets/docs/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Profile PDF</a>
         <button class="btn-gold" onclick="openModal()">Request Quote</button>
         <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
           <svg class="i-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1274,8 +1293,11 @@
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <a href="#home" class="m-link" data-close-menu>Home</a>
-    <a href="#about" class="m-link" data-close-menu>About</a>
+    <a href="./index.html" class="m-link" data-close-menu>Home</a>
+    <a href="./about.html" class="m-link" data-close-menu>About</a>
+    <a href="./why-zabl.html" class="m-link" data-close-menu>Why ZABL</a>
+    <a href="./mission-vision.html" class="m-link" data-close-menu>Mission &amp; Vision</a>
+    <a href="./managements.html" class="m-link" data-close-menu>Management</a>
     <div>
       <button type="button" class="mobile-cat-toggle" id="mobileCatToggle" aria-expanded="false">
         Our Products <span id="mobileCatArrow">▾</span>
@@ -1291,10 +1313,11 @@
         <a href="#products" class="mobile-cat-item" data-filter="All" data-close-menu><img src="https://zablbd.com/uploads/product/33.jpg" alt="All Products" />View All</a>
       </div>
     </div>
-    <a href="#factory" class="m-link" data-close-menu>Factory</a>
-    <a href="#contact" class="m-link" data-close-menu>Contact</a>
+    <a href="./sustainability.html" class="m-link" data-close-menu>Sustainability</a>
+    <a href="./profile.html" class="m-link" data-close-menu>Profile</a>
+    <a href="./contact.html" class="m-link" data-close-menu>Contact</a>
     <div class="mobile-drawer-actions">
-      <a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline" data-close-menu>Download Profile PDF</a>
+      <a href="./assets/docs/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline" data-close-menu>Download Profile PDF</a>
       <button type="button" class="btn-gold" onclick="closeMobileMenu(); openModal();">Request Quote</button>
     </div>
   </div>
@@ -1496,7 +1519,7 @@
 
           <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;">
             <a href="https://api.whatsapp.com/send?phone=+8801610700040" target="_blank" rel="noopener noreferrer" class="btn-gold">Chat on WhatsApp</a>
-            <a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Download Company Profile</a>
+            <a href="./assets/docs/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Download Company Profile</a>
           </div>
         </div>
 
@@ -1623,13 +1646,13 @@
       <div class="footer-col">
         <h4>Useful Links</h4>
         <ul class="footer-links">
-          <li><a href="https://zablbd.com/about-us" target="_blank" rel="noopener noreferrer">About Company</a></li>
-          <li><a href="https://zablbd.com/why-zabl" target="_blank" rel="noopener noreferrer">Why We Are</a></li>
-          <li><a href="https://zablbd.com/mission-vision" target="_blank" rel="noopener noreferrer">Mission &amp; Vision</a></li>
-          <li><a href="https://zablbd.com/managements" target="_blank" rel="noopener noreferrer">The Team</a></li>
-          <li><a href="https://zablbd.com/sustainability" target="_blank" rel="noopener noreferrer">Sustainability</a></li>
-          <li><a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer">Business Profile</a></li>
-          <li><a href="https://zablbd.com/contact-us" target="_blank" rel="noopener noreferrer">Contact Us</a></li>
+          <li><a href="./about.html">About Company</a></li>
+          <li><a href="./why-zabl.html">Why We Are</a></li>
+          <li><a href="./mission-vision.html">Mission &amp; Vision</a></li>
+          <li><a href="./managements.html">The Team</a></li>
+          <li><a href="./sustainability.html">Sustainability</a></li>
+          <li><a href="./profile.html">Business Profile</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
         </ul>
       </div>
     </div>
@@ -1804,7 +1827,7 @@
 
     // 3D Tilt Effect
     function tiltCard(e, card) {
-      if (window.innerWidth <= 960) return;
+      if (window.innerWidth <= 1060) return;
       const rect = card.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -1933,7 +1956,7 @@
     });
 
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 960) closeMobileMenu();
+      if (window.innerWidth > 1060) closeMobileMenu();
     });
   </script>
 </body>
