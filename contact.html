@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z. A Business Ltd. - Contact Us</title>
+  <link rel="shortcut icon" type="image/x-icon" href="https://zablbd.com/uploads/header/fav_1733735302.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-obsidian: #0B0C0E;
+      --bg-surface: #121418;
+      --bg-card: #16191F;
+      --gold: #C9A86A;
+      --gold-light: #E2C992;
+      --text-main: #F5F2EB;
+      --text-muted: #9FA3AD;
+      --border: rgba(201, 168, 106, 0.18);
+    }
+
+    [data-theme="light"] {
+      --bg-obsidian: #F7F5F0;
+      --bg-surface: #EFEBE2;
+      --bg-card: #FFFFFF;
+      --gold: #8A6A2E;
+      --gold-light: #7A5C25;
+      --text-main: #16181D;
+      --text-muted: #5A5F6B;
+      --border: rgba(138, 106, 46, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    #gold-thread-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .site-shell { position: relative; z-index: 1; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sub-header */
+    .sub-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .sub-header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+    .sub-header a { color: var(--gold-light); text-decoration: none; }
+
+    /* Header + Mega Menu */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 12, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="light"] .site-header { background: rgba(247, 245, 240, 0.94); }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+    .brand-logo img { height: 46px; width: auto; display: block; }
+    .nav-list { list-style: none; display: flex; align-items: center; gap: 22px; }
+    .nav-item { position: relative; }
+    .nav-link, .nav-btn {
+      background: none;
+      border: 0;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 12px 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link:hover, .nav-btn:hover, .nav-link.active { color: var(--gold); }
+
+    .dropdown-panel, .mega-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding: 14px;
+      z-index: 80;
+    }
+    .dropdown-panel { min-width: 230px; }
+    .mega-panel { width: 540px; left: -120px; }
+    .nav-item.open > .dropdown-panel,
+    .nav-item.open > .mega-panel { display: block; }
+    .dropdown-panel a {
+      display: block;
+      padding: 8px 10px;
+      color: var(--text-main);
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+    .dropdown-panel a:hover { background: var(--bg-surface); color: var(--gold); }
+    .mega-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mega-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .mega-link:hover { background: var(--bg-surface); color: var(--gold); }
+    .mega-link img { width: 30px; height: 30px; object-fit: cover; border-radius: 4px; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #0B0C0E;
+      border: 0;
+      font-weight: 600;
+    }
+    .mobile-toggle { display: none; }
+
+    /* Page Hero */
+    .page-hero {
+      padding: 76px 0 56px;
+      border-bottom: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(11, 12, 14, 0.72), var(--bg-obsidian)),
+        url("https://zablbd.com/uploads/page/Hero_Contact_Us-scaled.jpg") center / cover no-repeat;
+    }
+    [data-theme="light"] .page-hero {
+      background:
+        linear-gradient(180deg, rgba(247, 245, 240, 0.84), var(--bg-obsidian)),
+        url("https://zablbd.com/uploads/page/Hero_Contact_Us-scaled.jpg") center / cover no-repeat;
+    }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 0.01em; }
+    .page-hero h1 { font-size: clamp(38px, 5vw, 56px); line-height: 1.08; margin-bottom: 14px; }
+    .page-hero p { max-width: 740px; color: var(--text-muted); font-size: 15.5px; }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section-title { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3, .card h4 { font-size: 22px; color: var(--gold-light); margin-bottom: 12px; }
+    .meta-row { display: flex; align-items: flex-start; gap: 10px; color: var(--text-muted); font-size: 14px; margin-top: 10px; }
+    .meta-row i { color: var(--gold); margin-top: 4px; }
+    .meta-row a { color: var(--text-main); text-decoration: none; }
+    .meta-row a:hover { color: var(--gold); }
+
+    /* Form + Media */
+    .split-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: start; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13px; color: var(--text-muted); }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .media-card img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+    .map-frame { width: 100%; height: 420px; border: 1px solid var(--border); border-radius: 12px; display: block; }
+    .status-msg { margin-top: 10px; font-size: 13.5px; color: var(--gold-light); }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 56px 0 24px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 28px; }
+    .footer-col h4 { font-size: 21px; margin-bottom: 14px; color: var(--gold-light); }
+    .footer-col p, .footer-col a { color: var(--text-muted); font-size: 13.5px; text-decoration: none; }
+    .footer-links { list-style: none; display: grid; gap: 8px; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Quote Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+    @media (max-width: 960px) {
+      .grid-3, .split-grid, .footer-grid { grid-template-columns: 1fr; }
+      .mega-panel { position: static; width: 100%; }
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px;
+      }
+      .nav-list.open { display: flex; }
+      .mobile-toggle { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gold-thread-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <!-- Sub-header -->
+    <div class="sub-header">
+      <div class="container sub-header-inner">
+        <div>Support: <a href="tel:+8801717920828">+880 1717 920 828</a> &middot; <a href="mailto:info@zablbd.com">info@zablbd.com</a></div>
+        <div>House # 69 (3rd Floor), Road # 08, Block # D, Niketon, Gulshan-1, Dhaka, Bangladesh</div>
+      </div>
+    </div>
+
+    <!-- Header & Mega Menu -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-logo" href="index.html">
+          <img src="https://zablbd.com/uploads/header/logo_1733988898_5.png" alt="Z. A Business Ltd.">
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-list" id="navList">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-toggle="aboutMenu">About Us <i class="fas fa-chevron-down" style="font-size:11px;"></i></button>
+              <div class="dropdown-panel" id="aboutMenu">
+                <a href="about-us.html">About Z. A Business Ltd.</a>
+                <a href="why-zabl.html">Why Z. A Business Ltd.</a>
+                <a href="mission-vision.html">Mission Vision</a>
+                <a href="managements.html">Management Board</a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-toggle="productsMega">Our Products <i class="fas fa-chevron-down" style="font-size:11px;"></i></button>
+              <div class="mega-panel" id="productsMega">
+                <div class="mega-grid">
+                  <a class="mega-link" href="product-details.html?cat=11"><img src="https://zablbd.com/uploads/category/category_1735449371_11.jpg" alt="Woven Label">Woven Label</a>
+                  <a class="mega-link" href="product-details.html?cat=10"><img src="https://zablbd.com/uploads/category/category_1735449425_10.jpg" alt="Care Label">Care Label</a>
+                  <a class="mega-link" href="product-details.html?cat=9"><img src="https://zablbd.com/uploads/category/category_1735449466_9.jpg" alt="Hangtag">Hangtag</a>
+                  <a class="mega-link" href="product-details.html?cat=8"><img src="https://zablbd.com/uploads/category/category_1735449489_8.png" alt="Price tag">Price tag</a>
+                  <a class="mega-link" href="product-details.html?cat=7"><img src="https://zablbd.com/uploads/category/category_1735449527_7.jpg" alt="Barcode striker">Barcode striker</a>
+                  <a class="mega-link" href="product-details.html?cat=6"><img src="https://zablbd.com/uploads/category/category_1735449546_6.jpg" alt="Elastic">Elastic</a>
+                  <a class="mega-link" href="product-details.html?cat=5"><img src="https://zablbd.com/uploads/category/category_1735449576_5.jpg" alt="Drawstring">Drawstring</a>
+                  <a class="mega-link" href="product-details.html?cat=4"><img src="https://zablbd.com/uploads/category/category_1735449606_4.jpg" alt="Draw cord">Draw cord</a>
+                  <a class="mega-link" href="product-details.html?cat=3"><img src="https://zablbd.com/uploads/category/category_1735449639_3.jpg" alt="Twill tape">Twill tape</a>
+                  <a class="mega-link" href="product-details.html?cat=2"><img src="https://zablbd.com/uploads/category/category_1735449661_2.jpg" alt="Belt">Belt</a>
+                  <a class="mega-link" href="product-details.html?cat=1"><img src="https://zablbd.com/uploads/category/category_1735449687_1.jpg" alt="Leather badge">Leather badge</a>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="sustainability.html">Sustainability</a></li>
+            <li class="nav-item"><a class="nav-link" href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener">Business Profile</a></li>
+            <li class="nav-item"><a class="nav-link active" href="contact-us.html">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" type="button" id="themeToggle" aria-label="Toggle dark or light theme">
+            <i class="fas fa-adjust"></i><span id="themeLabel">Dark</span>
+          </button>
+          <button class="icon-btn btn-gold" type="button" data-open-quote>Request Quote</button>
+          <button class="icon-btn mobile-toggle" type="button" id="mobileToggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="page-hero">
+        <div class="container">
+          <div class="eyebrow">Direct Channels &amp; Facilities</div>
+          <h1>Contact Us</h1>
+          <p>Fill out this form, and we’ll be in touch to help solve your brand identification challenges and discuss how to transform your business with item-level RFID. Our team of experts is ready to connect you to the <strong>Z.A. Business Ltd.</strong> products and solutions you need to prepare your brand for the future.</p>
+        </div>
+      </section>
+
+      <!-- Corporate & Factory Locations -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Offices &amp; Manufacturing Units</h2>
+          <div class="grid-3">
+            <article class="card">
+              <h3>Our Corporate Office</h3>
+              <div class="meta-row"><i class="fas fa-map-marker-alt"></i><span>House # 69 (3rd Floor), Road # 08, Block # D, Niketon, Gulshan-1, Dhaka-1212, Bangladesh.</span></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:info@zablbd.com">info@zablbd.com</a></div>
+            </article>
+
+            <article class="card">
+              <h3>Factory Location One</h3>
+              <div class="meta-row"><i class="fas fa-map-marker-alt"></i><span>Plot-270, Sector-07, Tushardhara, Vuigar, Kutubpur, Fatullah, PS: Narayanganj-1421, Bangladesh</span></div>
+            </article>
+
+            <article class="card">
+              <h3>Factory Location Two</h3>
+              <div class="meta-row"><i class="fas fa-map-marker-alt"></i><span>6/1, Trimohoni Matbor Bari More, Khilgaon, Dhaka-1219, Bangladesh</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leadership & Sales Contacts -->
+      <section class="section" style="padding-top: 0;">
+        <div class="container">
+          <h2 class="section-title">Key Contacts</h2>
+          <div class="grid-3">
+            <article class="card">
+              <h4>Chairman</h4>
+              <p>Dilruba khalil</p>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:chumki@zablbd.com">chumki@zablbd.com</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:info@zablbd.com">info@zablbd.com</a></div>
+            </article>
+
+            <article class="card">
+              <h4>Managing Director</h4>
+              <p>Md Mahmudul Hasan</p>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801711534035">+88 01711 534035</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801819237620">+88 01819 237620</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:hasan@zablbd.com">hasan@zablbd.com</a></div>
+            </article>
+
+            <article class="card">
+              <h4>AGM (Admin &amp; Accounts)</h4>
+              <p>Md Anisuzzaman</p>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801717920828">+88 01717 920828</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801632891525">+88 01632 891525</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:anis@zablbd.com">anis@zablbd.com</a></div>
+            </article>
+
+            <article class="card">
+              <h4>Manager (Sales &amp; Marketing)</h4>
+              <p>Mohammad Shahzahan Shazu</p>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801610700040">+88 01610 700040</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801716454776">+88 01716 454776</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:shazu@zablbd.com">shazu@zablbd.com</a></div>
+            </article>
+
+            <article class="card">
+              <h4>Deputy Manager (Sales &amp; Marketing)</h4>
+              <p>Md Asaduzzaman (Tuhin)</p>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801707168041">+88 01707 168041</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801961836999">+88 01961 836999</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:tuhin@zablbd.com">tuhin@zablbd.com</a></div>
+            </article>
+
+            <article class="card">
+              <h4>Assistant Manager (Sales &amp; Marketing)</h4>
+              <p>Md. Yasin Ahmed</p>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801791404435">+88 01791 404435</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801686843399">+88 01686 843399</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:yeasin@zablbd.com">yeasin@zablbd.com</a></div>
+            </article>
+
+            <article class="card">
+              <h4>Senior Executive (Sales &amp; Marketing)</h4>
+              <p>Nizam Uddin</p>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801934328635">+88 01934 328635</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801865260060">+88 01865 260060</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:nizam@zablbd.com">nizam@zablbd.com</a></div>
+            </article>
+
+            <article class="card">
+              <h4>Executive (Sales &amp; Marketing)</h4>
+              <p>Sadman Azad (Dhrubo)</p>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801674724709">+88 01674 724709</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+8801521415089">+88 01521 415089</a></div>
+              <div class="meta-row"><i class="fas fa-phone"></i><a href="tel:+88028834695">+88 02 8834695</a></div>
+              <div class="meta-row"><i class="fas fa-envelope"></i><a href="mailto:dhrubo@zablbd.com">dhrubo@zablbd.com</a></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inquiry Form + Visual + Map -->
+      <section class="section" style="padding-top: 0;">
+        <div class="container">
+          <div class="split-grid">
+            <div class="card">
+              <h2 class="section-title" style="margin-bottom: 14px;">Send us a Message</h2>
+              <form id="contactForm">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="cName">Name</label>
+                    <input id="cName" name="name" type="text" placeholder="Enter Your Name" required>
+                  </div>
+                  <div class="field">
+                    <label for="cPhone">Phone</label>
+                    <input id="cPhone" name="phone" type="text" placeholder="Enter Your Phone" required>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="cEmail">Email</label>
+                    <input id="cEmail" name="email" type="email" placeholder="Enter Your Email" required>
+                  </div>
+                  <div class="field">
+                    <label for="cAddress">Address</label>
+                    <input id="cAddress" name="address" type="text" placeholder="Enter Your Address">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cMessage">Message</label>
+                  <textarea id="cMessage" name="message" rows="4" placeholder="Write Your Message" required></textarea>
+                </div>
+                <button class="icon-btn btn-gold" type="submit">Send Message</button>
+                <div class="status-msg" id="contactStatus" role="status"></div>
+              </form>
+            </div>
+
+            <div class="media-card">
+              <img src="https://zablbd.com/uploads/page/33.jpg" alt="Z. A Business Ltd. Facility">
+            </div>
+          </div>
+
+          <div style="margin-top: 28px;">
+            <iframe
+              class="map-frame"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1825.5681957136646!2d90.415924!3d23.778157!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c79c5da9ff25%3A0xa71785d0eb4f22a8!2sBlock%20D%2C%201%20Rd%2008%2C%20Dhaka%201215!5e0!3m2!1sen!2sbd!4v1733746172434!5m2!1sen!2sbd"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Z. A Business Ltd. Corporate Office Map"></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4-Column Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>About Z. A. Business Ltd.</h4>
+            <p>Z.A Business Ltd is a garments accessories manufacturer, We are generally supply belts, twill tape, drawstring , draw cord, Elastic. Leather badge , Tassel, bow all kind of woven label &amp; paper item</p>
+          </div>
+          <div class="footer-col">
+            <h4>Corporate Location</h4>
+            <p>House # 69 (3rd Floor), Road # 08, Block # D, Niketon, Gulshan-1, Dhaka-1212, Bangladesh.</p>
+            <p style="margin-top:8px;"><a href="mailto:info@zablbd.com">info@zablbd.com</a><br><a href="tel:+8801717920828">+880 1717 920 828</a></p>
+          </div>
+          <div class="footer-col">
+            <h4>Factories</h4>
+            <p><strong>Unit 1:</strong> Plot-270, Sector-07, Tushardhara, Vuigar, Kutubpur, Fatullah, PS: Narayanganj-1421, Bangladesh</p>
+            <p style="margin-top:8px;"><strong>Unit 2:</strong> 6/1, Trimohoni Matbor Bari More, Khilgaon, Dhaka-1219, Bangladesh</p>
+          </div>
+          <div class="footer-col">
+            <h4>Useful Links</h4>
+            <ul class="footer-links">
+              <li><a href="about-us.html">About Company</a></li>
+              <li><a href="why-zabl.html">Why Z. A Business Ltd.</a></li>
+              <li><a href="mission-vision.html">Mission &amp; Vision</a></li>
+              <li><a href="managements.html">The Team</a></li>
+              <li><a href="sustainability.html">Sustainability</a></li>
+              <li><a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener">Business Profile</a></li>
+              <li><a href="contact-us.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 All rights reserved by <strong>Z. A Business Ltd.</strong></span>
+          <span><a href="https://wa.me/+8801632891525?text=Hello%2C%20Anybody%20can%20assist%20me%3F" target="_blank" rel="noopener" style="color:var(--gold-light);">WhatsApp Support</a></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Request Quote Modal -->
+  <div class="modal-backdrop" id="quoteModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+      <div class="modal-head">
+        <h3 id="quoteTitle" style="font-size:26px;color:var(--gold-light);">Request Quote</h3>
+        <button class="icon-btn" type="button" id="closeQuoteModal" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="quoteForm">
+        <div class="field">
+          <label for="qCompany">Company / Brand Name</label>
+          <input id="qCompany" name="company" type="text" required>
+        </div>
+        <div class="field">
+          <label for="qEmail">Work Email</label>
+          <input id="qEmail" name="email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="qItem">Accessory Category</label>
+          <select id="qItem" name="category">
+            <option>Woven Label</option>
+            <option>Care Label</option>
+            <option>Hangtag</option>
+            <option>Barcode striker</option>
+            <option>Elastic / Drawstring / Twill tape</option>
+            <option>Belt / Leather badge</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qNotes">Quantity &amp; Specs</label>
+          <textarea id="qNotes" name="notes" rows="3" required></textarea>
+        </div>
+        <button class="icon-btn btn-gold" type="submit">Submit Inquiry</button>
+        <div class="status-msg" id="quoteStatus" role="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const savedTheme = localStorage.getItem('za-theme') || 'dark';
+      function applyTheme(t) {
+        root.setAttribute('data-theme', t);
+        localStorage.setItem('za-theme', t);
+        themeLabel.textContent = t === 'dark' ? 'Dark' : 'Light';
+      }
+      applyTheme(savedTheme);
+      themeToggle.addEventListener('click', () => {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      // Dropdowns & Mega menu
+      document.querySelectorAll('[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const item = btn.closest('.nav-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.nav-item.open').forEach((n) => n.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item.open').forEach((n) => n.classList.remove('open'));
+      });
+
+      // Mobile nav
+      const navList = document.getElementById('navList');
+      document.getElementById('mobileToggle').addEventListener('click', () => navList.classList.toggle('open'));
+
+      // Quote modal
+      const quoteModal = document.getElementById('quoteModal');
+      document.querySelectorAll('[data-open-quote]').forEach((el) => {
+        el.addEventListener('click', () => quoteModal.classList.add('open'));
+      });
+      document.getElementById('closeQuoteModal').addEventListener('click', () => quoteModal.classList.remove('open'));
+      quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) quoteModal.classList.remove('open'); });
+
+      // Static form feedback (connect Formspree / Cloudflare Worker endpoint in production)
+      document.getElementById('contactForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('contactStatus').textContent = 'Inquiry prepared locally. Connect a static form endpoint (e.g. Cloudflare Worker / Formspree) to dispatch to info@zablbd.com.';
+      });
+      document.getElementById('quoteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('quoteStatus').textContent = 'Quote request captured locally. Wire your backend endpoint to complete submission.';
+      });
+
+      // Ambient gold thread canvas
+      const canvas = document.getElementById('gold-thread-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, t = 0;
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = root.getAttribute('data-theme') === 'dark' ? 'rgba(201,168,106,0.22)' : 'rgba(138,106,46,0.18)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 28) {
+            const y = h * 0.25 + i * 110 + Math.sin(x * 0.004 + t + i) * 26;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        t += 0.008;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

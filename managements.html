@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management Board — Z. A Business Limited</title>
+  <link rel="icon" type="image/jpeg" href="https://zablbd.com/uploads/header/fav_1733735302.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("za-theme")==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+  <style>
+    :root {
+      --bg-obsidian: #0B0C0E;
+      --bg-surface: #121418;
+      --bg-card: #16191F;
+      --gold: #C9A86A;
+      --gold-light: #E2C992;
+      --gold-dim: rgba(201, 168, 106, 0.16);
+      --text-main: #F5F2EB;
+      --text-muted: #9FA3AD;
+      --border: rgba(201, 168, 106, 0.18);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --veil: 11,12,14;
+      --menu-bg: 18,20,24;
+      --on-gold: #0B0C0E;
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg-obsidian: #F7F5F0;
+      --bg-surface: #EFEBE2;
+      --bg-card: #FFFFFF;
+      --gold: #8A6A2E;
+      --gold-light: #7A5C25;
+      --gold-dim: rgba(138,106,46,0.14);
+      --text-main: #16181D;
+      --text-muted: #5A5F6B;
+      --border: rgba(138,106,46,0.28);
+      --veil: 247,245,240;
+      --menu-bg: 255,255,255;
+      --on-gold: #FFFFFF;
+      color-scheme: light;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    #threadCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+    html[data-theme="light"] #threadCanvas { opacity: 0.2; }
+
+    /* Header & Top Sub-Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(var(--veil), 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .sub-header {
+      background: rgba(var(--veil), 0.96);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .sub-header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 7px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-header-inner::-webkit-scrollbar { display: none; }
+    .support-group {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .support-label { font-weight: 600; color: var(--text-main); }
+    .sub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 2px 5px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+    .sub-link svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .sub-link:hover { color: var(--text-main); background: var(--gold-dim); }
+    .sub-link.map-link { color: var(--text-muted); }
+    .sub-link.map-link:hover { color: var(--gold-light); }
+    .sub-sep { color: var(--border); }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+    .brand img {
+      height: 44px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(201,168,106,0.25));
+    }
+
+    nav { display: flex; align-items: center; gap: 28px; }
+    .nav-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 0;
+      transition: color 0.25s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold); }
+
+    .dropdown { position: relative; }
+    .mega-menu {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      width: 680px;
+      background: rgba(var(--menu-bg), 0.96);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .dropdown:hover .mega-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .mega-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .mega-item:hover { background: var(--gold-dim); transform: translateX(3px); color: var(--gold-light); }
+    .mega-item img {
+      width: 36px; height: 36px; border-radius: 6px; object-fit: cover;
+      border: 1px solid rgba(201,168,106,0.3);
+    }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #9E7D41 100%);
+      color: var(--on-gold);
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    html[data-theme="light"] .btn-gold { background: linear-gradient(135deg, #8A6A2E 0%, #74561F 100%); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(201, 168, 106, 0.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .btn-outline:hover { background: var(--gold-dim); transform: translateY(-2px); }
+
+    .theme-btn, .menu-toggle {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; color: var(--gold-light);
+      border: 1px solid var(--border); cursor: pointer;
+    }
+    .theme-btn:hover, .menu-toggle:hover { background: var(--gold-dim); border-color: var(--gold); }
+    .theme-btn .i-sun { display: none; }
+    html[data-theme="light"] .theme-btn .i-sun { display: block; }
+    html[data-theme="light"] .theme-btn .i-moon { display: none; }
+    .menu-toggle { display: none; }
+    .menu-toggle .i-close { display: none; }
+    .menu-toggle.open .i-menu { display: none; }
+    .menu-toggle.open .i-close { display: block; }
+
+    .mobile-drawer {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(var(--veil), 0.98);
+      backdrop-filter: blur(22px);
+      padding: 120px 22px 36px;
+      display: flex; flex-direction: column; gap: 8px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .mobile-drawer.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .mobile-drawer .m-link {
+      font-family: var(--serif); font-size: 1.7rem; color: var(--text-main);
+      text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .mobile-drawer-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+
+    /* Page Hero */
+    main { position: relative; z-index: 1; padding-top: 156px; }
+    .page-hero {
+      max-width: 1320px;
+      margin: 0 auto 44px;
+      padding: 56px 36px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(201, 168, 106, 0.16), transparent 45%),
+        linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-card) 100%);
+    }
+    .breadcrumb {
+      display: flex; gap: 8px; list-style: none;
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--text-muted); margin-bottom: 14px;
+    }
+    .breadcrumb a { color: var(--gold-light); text-decoration: none; }
+    .eyebrow {
+      color: var(--gold); font-size: 0.78rem; letter-spacing: 0.26em;
+      text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 10px;
+    }
+    .page-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4.8vw, 4rem);
+      font-weight: 600; line-height: 1.08; margin-bottom: 12px;
+    }
+    .page-hero h1 em { color: var(--gold-light); font-style: italic; }
+    .page-hero p { color: var(--text-muted); max-width: 660px; font-size: 1rem; }
+
+    /* Toolbar & Grid */
+    .board-section { max-width: 1320px; margin: 0 auto; padding: 0 28px 96px; }
+    .board-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 32px;
+    }
+    .search-input {
+      width: 100%; max-width: 420px;
+      padding: 12px 18px; border-radius: 999px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-main); font-family: var(--sans); font-size: 0.9rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--gold); }
+    .team-count { color: var(--text-muted); font-size: 0.85rem; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 26px;
+    }
+    .leader-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .leader-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+    }
+    .leader-photo {
+      width: 100%; height: 290px;
+      object-fit: cover; object-position: top;
+      background: var(--bg-surface);
+      display: block;
+    }
+    .leader-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .leader-body h2 { font-family: var(--serif); font-size: 1.65rem; font-weight: 600; line-height: 1.2; }
+    .leader-role {
+      color: var(--gold-light); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; margin: 6px 0 14px;
+    }
+    .leader-body p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 22px; }
+    .leader-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .empty-state {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 36px; text-align: center;
+      color: var(--text-muted); margin-top: 24px; display: none;
+    }
+    .empty-state.show { display: block; }
+
+    /* Footer (Matches Home Page) */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--bg-obsidian);
+      border-top: 1px solid var(--border);
+      padding: 64px 28px 28px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      max-width: 1320px; margin: 0 auto 44px;
+      display: grid; grid-template-columns: 1.35fr 1.15fr 1.15fr 0.85fr;
+      gap: 36px; text-align: left;
+    }
+    .footer-col h4 {
+      font-family: var(--serif); font-size: 1.35rem;
+      color: var(--gold-light); margin-bottom: 16px;
+    }
+    .footer-col p { color: var(--text-muted); line-height: 1.7; font-size: 0.86rem; }
+    .footer-contact-line {
+      display: flex; align-items: flex-start; gap: 9px;
+      margin-bottom: 10px; font-size: 0.86rem; color: var(--text-muted);
+    }
+    .footer-contact-line svg { width: 15px; height: 15px; color: var(--gold); flex-shrink: 0; margin-top: 3px; }
+    .footer-contact-line a { color: var(--text-main); text-decoration: none; }
+    .footer-contact-line a:hover { color: var(--gold-light); }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      color: var(--text-muted); text-decoration: none; font-size: 0.86rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-links a::before { content: "›"; color: var(--gold); font-weight: 700; }
+    .footer-links a:hover { color: var(--gold-light); transform: translateX(4px); }
+    .footer-bottom {
+      max-width: 1320px; margin: 0 auto; padding-top: 22px;
+      border-top: 1px solid var(--border); text-align: center;
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card); border: 1px solid var(--gold);
+      border-radius: 16px; max-width: 540px; width: 100%;
+      padding: 32px; position: relative; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 18px;
+      background: none; border: none; color: var(--text-muted);
+      font-size: 1.6rem; cursor: pointer;
+    }
+    .modal h3 { font-family: var(--serif); font-size: 2rem; color: var(--gold-light); margin-bottom: 4px; }
+    .modal-role { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; }
+    .modal-photo { width: 100%; max-height: 300px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 16px; }
+    .modal p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 11px 14px; background: var(--bg-obsidian);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text-main); font-family: var(--sans); font-size: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .header-actions .btn-outline { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      main { padding-top: 138px; }
+      .page-hero { margin: 0 18px 32px; padding: 36px 22px; }
+      .board-section { padding: 0 18px 68px; }
+    }
+    @media (max-width: 560px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="threadCanvas"></canvas>
+
+  <header>
+    <div class="sub-header">
+      <div class="sub-header-inner">
+        <div class="support-group">
+          <span class="support-label">To Get any support :</span>
+          <a href="tel:+8801711534035" class="sub-link">+8801711534035</a>
+          <span class="sub-sep">|</span>
+          <a href="tel:+8801717920828" class="sub-link">+880 1717 920 828</a>
+        </div>
+        <a href="https://maps.google.com/?q=House+%23+69+(3rd+Floor),+Road+%23+08,+Block+%23+D,+Niketon,+Gulshan-1,+Dhaka,+Bangladesh" target="_blank" rel="noopener noreferrer" class="sub-link map-link">
+          House # 69 (3rd Floor), Road # 08, Block # D, Niketon, Gulshan-1, Dhaka, Bangladesh
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-container">
+      <a href="index.html#home" class="brand" aria-label="Z. A Business Limited — Home">
+        <img src="https://zablbd.com/uploads/header/logo_1733988898_5.png" alt="Z. A Business Limited Logo" />
+      </a>
+
+      <nav>
+        <a href="index.html#about" class="nav-link">About</a>
+        <div class="dropdown">
+          <a href="index.html#products" class="nav-link">Our Products ▾</a>
+          <div class="mega-menu">
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/1.jpg" alt="Dawcard" />Dawcard</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/5.jpg" alt="Elastic" />Elastic</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/9.jpg" alt="Care Label" />Care Label</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/13.jpg" alt="Hangtag" />Hangtag</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/17.jpg" alt="Drawstring" />Drawstring</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/product_1735381474_21.png" alt="Price Tag" />Price Tag</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/30.jpg" alt="Woven Label" />Woven Label</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/25.jpg" alt="Accessories" />Accessories</a>
+            <a href="managements.html" class="mega-item"><img src="https://zablbd.com/uploads/team/team_1734416501_1.jpg" alt="Management" />Management</a>
+          </div>
+        </div>
+        <a href="managements.html" class="nav-link active">Management</a>
+        <a href="index.html#factory" class="nav-link">Factory</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Profile PDF</a>
+        <button type="button" class="btn-gold" onclick="openQuoteModal()">Request Quote</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg class="i-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="i-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html#home" class="m-link" onclick="closeDrawer()">Home</a>
+    <a href="index.html#about" class="m-link" onclick="closeDrawer()">About</a>
+    <a href="index.html#products" class="m-link" onclick="closeDrawer()">Our Products</a>
+    <a href="managements.html" class="m-link" onclick="closeDrawer()">Management Board</a>
+    <a href="index.html#factory" class="m-link" onclick="closeDrawer()">Factory</a>
+    <a href="index.html#contact" class="m-link" onclick="closeDrawer()">Contact</a>
+    <div class="mobile-drawer-actions">
+      <a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline">Download Profile PDF</a>
+      <button type="button" class="btn-gold" onclick="closeDrawer(); openQuoteModal();">Request Quote</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <ul class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li>/</li>
+        <li>Management Board</li>
+      </ul>
+      <span class="eyebrow">Leadership &amp; Operations</span>
+      <h1>Our <em>Management Team</em></h1>
+      <p>Experienced executives and sales leaders driving precision garments accessories manufacturing, compliance, and global buyer partnerships at Z. A Business Limited.</p>
+    </section>
+
+    <section class="board-section">
+      <div class="board-toolbar">
+        <input type="search" id="teamSearch" class="search-input" placeholder="Search by name or designation..." />
+        <div class="team-count">Showing <strong id="teamCount">7</strong> leadership profiles</div>
+      </div>
+
+      <div class="team-grid" id="teamGrid"></div>
+      <div class="empty-state" id="emptyState">No matching management member found.</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>About Z. A. Business Ltd.</h4>
+        <p>Z.A Business Ltd is a garments accessories manufacturer, We are generally supply belts, twill tape, drawstring , draw cord, Elastic. Leather badge , Tassel, bow all kind of woven label &amp; paper item</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Corporate Location</h4>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <a href="https://maps.google.com/?q=House+%23+69+(3rd+Floor),+Road+%23+08,+Block+%23+D,+Niketon,+Gulshan-1,+Dhaka-1212,+Bangladesh" target="_blank" rel="noopener noreferrer">
+            House # 69 (3rd Floor),<br/>Road # 08, Block # D, Niketon,<br/>Gulshan-1, Dhaka-1212, Bangladesh.
+          </a>
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:info@zablbd.com">info@zablbd.com</a>
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+8801717920828">+880 1717 920 828</a>
+        </div>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+88028834695">+88 02 8834695</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Factory Location One</h4>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Plot-270, Sector-07,<br/>Tushardhara, Vuigar, Kutubpur,<br/>Fatullah, PS: Narayanganj-1421,<br/>Bangladesh</span>
+        </div>
+
+        <h4 style="margin-top: 22px;">Factory Location Two</h4>
+        <div class="footer-contact-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>6/1, Trimohoni Matbor Bari More,<br/>Khilgaon, Dhaka-1219,<br/>Bangladesh</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html#about">About Company</a></li>
+          <li><a href="https://zablbd.com/why-zabl" target="_blank" rel="noopener noreferrer">Why We Are</a></li>
+          <li><a href="https://zablbd.com/mission-vision" target="_blank" rel="noopener noreferrer">Mission &amp; Vision</a></li>
+          <li><a href="managements.html">The Team</a></li>
+          <li><a href="https://zablbd.com/sustainability" target="_blank" rel="noopener noreferrer">Sustainability</a></li>
+          <li><a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer">Business Profile</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Z. A. Business Limited. All Rights Reserved. | Premier Garments Accessories &amp; Trims Manufacturer in Bangladesh.</p>
+    </div>
+  </footer>
+
+  <!-- Member Profile Modal -->
+  <div class="modal-backdrop" id="memberModal">
+    <div class="modal">
+      <button type="button" class="modal-close" onclick="closeMemberModal()">&times;</button>
+      <h3 id="mName">Member Name</h3>
+      <div class="modal-role" id="mRole">Designation</div>
+      <img id="mPhoto" src="" alt="" class="modal-photo" />
+      <p id="mBio"></p>
+      <button type="button" class="btn-gold" style="width:100%; justify-content:center;" onclick="closeMemberModal(); openQuoteModal();">Contact Management Desk</button>
+    </div>
+  </div>
+
+  <!-- Quote Modal -->
+  <div class="modal-backdrop" id="quoteModal">
+    <div class="modal">
+      <button type="button" class="modal-close" onclick="closeQuoteModal()">&times;</button>
+      <h3>Request a Quote</h3>
+      <p>Share your requirements and our team will respond with pricing and lead times.</p>
+      <form onsubmit="handleQuoteSubmit(event)">
+        <div class="form-group">
+          <label>Name / Brand</label>
+          <input type="text" required placeholder="Your full name or company" />
+        </div>
+        <div class="form-group">
+          <label>Email or WhatsApp</label>
+          <input type="text" required placeholder="info@example.com or +880..." />
+        </div>
+        <div class="form-group">
+          <label>Specifications</label>
+          <textarea rows="3" placeholder="Dimensions, material, quantity..."></textarea>
+        </div>
+        <button type="submit" class="btn-gold" style="width:100%; justify-content:center;">Submit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const leaders = [
+      {
+        name: 'Dilruba Khalil',
+        role: 'Chairman',
+        photo: 'https://zablbd.com/uploads/team/team_1734416501_1.jpg',
+        bio: 'Dilruba Khalil, Chairman of Z. A. Business Ltd., leads corporate governance, long-term strategy, and sustainable growth across our garments accessories operations.',
+        legacyUrl: 'https://zablbd.com/managements/1'
+      },
+      {
+        name: 'Md Mahmudul Hasan',
+        role: 'Managing Director',
+        photo: 'https://zablbd.com/uploads/team/team_1734237814_4.jpg',
+        bio: 'Md. Mahmudul Hasan, Managing Director of Z. A. Business Ltd., oversees factory execution, OEKO-TEX compliance, buyer relations, and operational excellence.',
+        legacyUrl: 'https://zablbd.com/managements/2'
+      },
+      {
+        name: 'Md Anisuzzaman',
+        role: 'AGM (Admin & Accounts)',
+        photo: 'https://zablbd.com/uploads/team/team_1734944066_3.png',
+        bio: 'Md. Anisuzzaman manages accounting controls, statutory compliance, finance, and day-to-day administration across Dhaka and Narayanganj units.',
+        legacyUrl: 'https://zablbd.com/managements/3'
+      },
+      {
+        name: 'Mohammad Shahzahan Shazu',
+        role: 'Manager (Sales & Marketing)',
+        photo: 'https://zablbd.com/uploads/team/team_1797226031_4.jpg',
+        bio: 'Mohammad Shahzahan Shazu drives client acquisition, merchandising coordination, and long-term buyer partnerships for RMG trims and labels.',
+        legacyUrl: 'https://zablbd.com/managements/4'
+      },
+      {
+        name: 'Md. Asaduzzaman (Tuhin)',
+        role: 'Deputy Manager (Sales & Marketing)',
+        photo: 'https://zablbd.com/uploads/team/9.png',
+        bio: 'Md. Asaduzzaman (Tuhin) supports market expansion, sampling follow-ups, and responsive service for apparel exporters and buying houses.',
+        legacyUrl: 'https://zablbd.com/managements/5'
+      },
+      {
+        name: 'Sadman Azad (Dhrubo)',
+        role: 'Assistant Manager (Sales & Marketing)',
+        photo: 'https://zablbd.com/uploads/team/10.jpg',
+        bio: 'Sadman Azad (Dhrubo) contributes to sales execution, buyer inquiries, and product coordination across garment trims categories.',
+        legacyUrl: 'https://zablbd.com/managements/8'
+      },
+      {
+        name: 'Raju Ahmmed Shishir',
+        role: 'Assistant Manager (Sales & Marketing)',
+        photo: 'https://zablbd.com/uploads/team/11.jpg',
+        bio: 'Raju Ahmmed Shishir assists with quotation workflows, order tracking, and ongoing sales support for domestic and international accounts.',
+        legacyUrl: 'https://zablbd.com/managements/11'
+      }
+    ];
+
+    const teamGrid = document.getElementById('teamGrid');
+    const teamCount = document.getElementById('teamCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function makeFallback(label) {
+      const safe = String(label || 'ZABL').replace(/[<>&"]/g, '').slice(0, 26);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420"><rect width="600" height="420" fill="#181B22"/><text x="300" y="205" text-anchor="middle" fill="#E2C992" font-family="Georgia, serif" font-size="28">${safe}</text><text x="300" y="242" text-anchor="middle" fill="#9FA3AD" font-family="sans-serif" font-size="13" letter-spacing="3">Z. A BUSINESS LIMITED</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function renderLeaders(list) {
+      teamCount.textContent = String(list.length);
+      emptyState.classList.toggle('show', list.length === 0);
+      teamGrid.innerHTML = list.map((m, idx) => `
+        <article class="leader-card">
+          <img src="${m.photo}" alt="${m.name}" class="leader-photo" loading="lazy" onerror="this.src=makeFallback('${m.name}')" />
+          <div class="leader-body">
+            <h2>${m.name}</h2>
+            <div class="leader-role">${m.role}</div>
+            <p>${m.bio}</p>
+            <div class="leader-actions">
+              <button type="button" class="btn-gold" onclick="openMemberModal(${idx})">View Profile</button>
+              <a href="${m.legacyUrl}" target="_blank" rel="noopener noreferrer" class="btn-outline">Legacy Page</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderLeaders(leaders);
+
+    document.getElementById('teamSearch').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const filtered = leaders.filter(m =>
+        m.name.toLowerCase().includes(q) || m.role.toLowerCase().includes(q)
+      );
+      renderLeaders(filtered);
+    });
+
+    const memberModal = document.getElementById('memberModal');
+    function openMemberModal(idx) {
+      const m = leaders[idx];
+      if (!m) return;
+      document.getElementById('mName').textContent = m.name;
+      document.getElementById('mRole').textContent = m.role;
+      const photo = document.getElementById('mPhoto');
+      photo.src = m.photo;
+      photo.alt = m.name;
+      document.getElementById('mBio').textContent = m.bio;
+      memberModal.classList.add('open');
+    }
+    function closeMemberModal() { memberModal.classList.remove('open'); }
+    memberModal.addEventListener('click', e => { if (e.target === memberModal) closeMemberModal(); });
+
+    const quoteModal = document.getElementById('quoteModal');
+    function openQuoteModal() { quoteModal.classList.add('open'); }
+    function closeQuoteModal() { quoteModal.classList.remove('open'); }
+    quoteModal.addEventListener('click', e => { if (e.target === quoteModal) closeQuoteModal(); });
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      alert('Thank you! Your inquiry for Z. A Business Limited has been received.');
+      e.target.reset();
+      closeQuoteModal();
+    }
+
+    // Theme toggle (shared with home page)
+    const themeBtn = document.getElementById('themeToggle');
+    function syncThemeLabel() {
+      const light = document.documentElement.getAttribute('data-theme') === 'light';
+      const label = light ? 'Switch to dark mode' : 'Switch to light mode';
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.title = label;
+    }
+    themeBtn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('za-theme', next); } catch (e) {}
+      syncThemeLabel();
+    });
+    syncThemeLabel();
+
+    // Mobile drawer
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    function closeDrawer() {
+      menuToggle.classList.remove('open');
+      mobileDrawer.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+    menuToggle.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuToggle.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    // Woven gold thread canvas
+    const canvas = document.getElementById('threadCanvas');
+    const ctx = canvas.getContext('2d');
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize);
+    resize();
+    let t = 0;
+    function drawThreads() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = 'rgba(201, 168, 106, 0.14)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        for (let x = 0; x <= canvas.width; x += 24) {
+          const y = canvas.height * (0.18 + i * 0.14) + Math.sin(x * 0.004 + t + i) * 28;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      t += 0.006;
+      requestAnimationFrame(drawThreads);
+    }
+    drawThreads();
+  </script>
+</body>
+</html>

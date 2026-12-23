@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Profile &amp; PDF Download — Z. A Business Limited</title>
+  <link rel="icon" type="image/jpeg" href="https://zablbd.com/uploads/header/fav_1733735302.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("za-theme")==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+  <style>
+    :root {
+      --bg-obsidian: #0B0C0E;
+      --bg-surface: #121418;
+      --bg-card: #16191F;
+      --gold: #C9A86A;
+      --gold-light: #E2C992;
+      --gold-dim: rgba(201, 168, 106, 0.16);
+      --emerald-accent: #5FA686;
+      --text-main: #F5F2EB;
+      --text-muted: #9FA3AD;
+      --border: rgba(201, 168, 106, 0.18);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --veil: 11,12,14;
+      --menu-bg: 18,20,24;
+      --on-gold: #0B0C0E;
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      --bg-obsidian: #F7F5F0;
+      --bg-surface: #EFEBE2;
+      --bg-card: #FFFFFF;
+      --gold: #8A6A2E;
+      --gold-light: #7A5C25;
+      --gold-dim: rgba(138,106,46,0.14);
+      --emerald-accent: #2E6F52;
+      --text-main: #16181D;
+      --text-muted: #5A5F6B;
+      --border: rgba(138,106,46,0.28);
+      --veil: 247,245,240;
+      --menu-bg: 255,255,255;
+      --on-gold: #FFFFFF;
+      color-scheme: light;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    #threadCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+    html[data-theme="light"] #threadCanvas { opacity: 0.16; }
+
+    /* Header & Sub-Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(var(--veil), 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-header {
+      background: rgba(var(--veil), 0.96);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .sub-header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 7px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-header-inner::-webkit-scrollbar { display: none; }
+    .support-group { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .support-label { font-weight: 600; color: var(--text-main); }
+    .sub-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      color: var(--gold-light); text-decoration: none; font-weight: 500;
+      padding: 2px 5px; border-radius: 6px; white-space: nowrap;
+    }
+    .sub-link:hover { color: var(--text-main); background: var(--gold-dim); }
+    .sub-link.map-link { color: var(--text-muted); }
+    .sub-sep { color: var(--border); }
+
+    .nav-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand img { height: 44px; width: auto; max-width: 180px; object-fit: contain; }
+    nav { display: flex; align-items: center; gap: 28px; }
+    .nav-link {
+      color: var(--text-main); text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 0; position: relative;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold); }
+    .nav-link.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 2px;
+      height: 2px; background: var(--gold);
+    }
+
+    .dropdown { position: relative; }
+    .mega-menu {
+      position: absolute; top: 100%; left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      width: 660px; background: rgba(var(--menu-bg), 0.97);
+      backdrop-filter: blur(22px); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: all 0.25s ease; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .dropdown:hover .mega-menu {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .mega-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px;
+      border-radius: 8px; text-decoration: none; color: var(--text-main); font-size: 0.84rem;
+    }
+    .mega-item:hover { background: var(--gold-dim); color: var(--gold-light); }
+    .mega-item img { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #9E7D41 100%);
+      color: var(--on-gold); border: none; padding: 11px 22px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(201,168,106,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--gold-light); border: 1px solid var(--gold);
+      padding: 11px 20px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline:hover { background: var(--gold-dim); }
+
+    .theme-btn, .menu-toggle {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; color: var(--gold-light); border: 1px solid var(--border); cursor: pointer;
+    }
+    .theme-btn .i-sun { display: none; }
+    html[data-theme="light"] .theme-btn .i-sun { display: block; }
+    html[data-theme="light"] .theme-btn .i-moon { display: none; }
+    .menu-toggle { display: none; }
+    .menu-toggle .i-close { display: none; }
+    .menu-toggle.open .i-menu { display: none; }
+    .menu-toggle.open .i-close { display: block; }
+
+    .mobile-drawer {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(var(--veil), 0.98); backdrop-filter: blur(22px);
+      padding: 120px 22px 36px; display: flex; flex-direction: column; gap: 8px;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.25s ease;
+    }
+    .mobile-drawer.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .mobile-drawer .m-link {
+      font-family: var(--serif); font-size: 1.7rem; color: var(--text-main);
+      text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .page-hero {
+      position: relative; z-index: 1;
+      padding: 172px 28px 64px;
+      background:
+        linear-gradient(180deg, rgba(var(--veil), 0.78) 0%, rgba(var(--veil), 0.96) 100%),
+        url('https://zablbd.com/uploads/page/banner_1733825394_44.jpg') center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1320px; margin: 0 auto; position: relative; z-index: 1; }
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-light); margin-bottom: 14px;
+    }
+    .breadcrumb a { color: var(--text-muted); text-decoration: none; }
+    .page-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+      line-height: 1.08; max-width: 820px; margin-bottom: 14px;
+    }
+    .page-hero h1 em { color: var(--gold-light); font-style: italic; }
+    .page-hero p { max-width: 720px; color: var(--text-muted); font-size: 1rem; }
+
+    /* Main Workspace */
+    main.workspace { padding: 64px 28px 88px; position: relative; z-index: 1; }
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(var(--veil), 0.35);
+    }
+    .doc-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--emerald-accent);
+    }
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tool-btn {
+      background: transparent; color: var(--text-main); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tool-btn:hover { border-color: var(--gold); color: var(--gold-light); background: var(--gold-dim); }
+
+    .viewer-wrap { position: relative; min-height: 620px; background: var(--bg-surface); }
+    .viewer-frame { width: 100%; height: 660px; border: 0; display: block; }
+    .viewer-fallback {
+      padding: 48px 28px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      gap: 14px;
+    }
+    .viewer-fallback.show { display: flex; }
+    .viewer-fallback h3 { font-family: var(--serif); font-size: 1.9rem; color: var(--gold-light); }
+    .viewer-fallback p { color: var(--text-muted); max-width: 460px; font-size: 0.92rem; }
+
+    /* Side Column */
+    .side-stack { display: flex; flex-direction: column; gap: 20px; }
+    .side-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .side-card h2 {
+      font-family: var(--serif); font-size: 1.65rem;
+      color: var(--gold-light); margin-bottom: 10px;
+    }
+    .side-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .meta-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.86rem; }
+    .meta-list li {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .meta-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .meta-key { color: var(--text-muted); }
+    .meta-val { color: var(--text-main); font-weight: 600; text-align: right; }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 3000;
+      background: var(--bg-card); border: 1px solid var(--gold); color: var(--text-main);
+      padding: 12px 18px; border-radius: 10px; font-size: 0.85rem;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.45);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--bg-obsidian); border-top: 1px solid var(--border);
+      padding: 64px 28px 28px; color: var(--text-muted); font-size: 0.88rem;
+    }
+    .footer-grid {
+      max-width: 1320px; margin: 0 auto 44px;
+      display: grid; grid-template-columns: 1.35fr 1.15fr 1.15fr 0.85fr; gap: 36px;
+    }
+    .footer-col h4 { font-family: var(--serif); font-size: 1.35rem; color: var(--gold-light); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1320px; margin: 0 auto; padding-top: 22px;
+      border-top: 1px solid var(--border); text-align: center; font-size: 0.82rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(8px);
+      z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-card); border: 1px solid var(--gold); border-radius: 16px;
+      max-width: 500px; width: 100%; padding: 32px; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px; background: none; border: none;
+      color: var(--text-muted); font-size: 1.5rem; cursor: pointer;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 0.74rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--gold); margin-bottom: 6px;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 11px 14px; background: var(--bg-obsidian);
+      border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); font-family: var(--sans);
+    }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .header-actions .btn-outline { display: none; }
+      .profile-layout { grid-template-columns: 1fr; }
+      .viewer-frame { height: 480px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .page-hero { padding: 155px 18px 54px; }
+      main.workspace { padding: 40px 18px 68px; }
+    }
+    @media (max-width: 560px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="threadCanvas"></canvas>
+
+  <header>
+    <div class="sub-header">
+      <div class="sub-header-inner">
+        <div class="support-group">
+          <span class="support-label">To Get any support :</span>
+          <a href="tel:+8801711534035" class="sub-link">+8801711534035</a>
+          <span class="sub-sep">|</span>
+          <a href="tel:+8801717920828" class="sub-link">+880 1717 920 828</a>
+        </div>
+        <a href="https://maps.google.com/?q=House+%23+69+(3rd+Floor),+Road+%23+08,+Block+%23+D,+Niketon,+Gulshan-1,+Dhaka,+Bangladesh" target="_blank" rel="noopener noreferrer" class="sub-link map-link">
+          House # 69 (3rd Floor), Road # 08, Block # D, Niketon, Gulshan-1, Dhaka, Bangladesh
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-container">
+      <a href="index.html" class="brand" aria-label="Z. A Business Limited — Home">
+        <img src="https://zablbd.com/uploads/header/logo_1733988898_5.png" alt="Z. A Business Limited Logo" />
+      </a>
+      <nav>
+        <a href="index.html#about" class="nav-link">About</a>
+        <div class="dropdown">
+          <a href="index.html#products" class="nav-link">Our Products ▾</a>
+          <div class="mega-menu">
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/1.jpg" alt="Dawcard" />Dawcard</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/5.jpg" alt="Elastic" />Elastic</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/9.jpg" alt="Care Label" />Care Label</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/13.jpg" alt="Hangtag" />Hangtag</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/17.jpg" alt="Drawstring" />Drawstring</a>
+            <a href="index.html#products" class="mega-item"><img src="https://zablbd.com/uploads/product/30.jpg" alt="Woven Label" />Woven Label</a>
+          </div>
+        </div>
+        <a href="sustainability.html" class="nav-link">Sustainability</a>
+        <a href="index.html#factory" class="nav-link">Factory</a>
+        <a href="profile.html" class="nav-link active">Business Profile</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+          <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a id="headerPdfDownload" href="https://zablbd.com/ZABusinessLtd-Profile.pdf" download="ZABusinessLtd-Profile.pdf" class="btn-outline">Download PDF</a>
+        <button type="button" class="btn-gold" onclick="openModal()">Request Quote</button>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+          <svg class="i-menu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="i-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="m-link">Home</a>
+    <a href="index.html#about" class="m-link">About</a>
+    <a href="index.html#products" class="m-link">Our Products</a>
+    <a href="sustainability.html" class="m-link">Sustainability</a>
+    <a href="profile.html" class="m-link">Business Profile PDF</a>
+    <button type="button" class="btn-gold" style="margin-top:20px; justify-content:center;" onclick="openModal()">Request Quote</button>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Business Profile</span>
+      </div>
+      <h1>Official <em>Company Profile</em> &amp; Catalog PDF</h1>
+      <p>
+        Review and download the official corporate credentials, manufacturing capabilities, and apparel trim specifications of <strong>Z. A. Business Limited</strong>.
+      </p>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <div class="container">
+      <div class="profile-layout">
+        <!-- PDF Viewer Panel -->
+        <section class="panel" aria-label="PDF Document Viewer">
+          <div class="panel-head">
+            <div class="doc-badge">● Official PDF Dossier • ZABusinessLtd-Profile.pdf</div>
+            <div class="toolbar-actions">
+              <a id="openTabLink" href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener noreferrer" class="tool-btn">Open in New Tab ↗</a>
+              <button type="button" class="tool-btn" onclick="copyPdfLink()">Copy PDF Link</button>
+            </div>
+          </div>
+
+          <div class="viewer-wrap">
+            <iframe
+              id="pdfFrame"
+              class="viewer-frame"
+              src="https://zablbd.com/ZABusinessLtd-Profile.pdf#view=FitH"
+              title="Z. A. Business Limited Profile PDF">
+            </iframe>
+
+            <div id="viewerFallback" class="viewer-fallback">
+              <h3>Direct Preview Unavailable</h3>
+              <p>Your browser or security policy blocked embedded PDF rendering. Use the button below to download or open the file directly.</p>
+              <a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" download="ZABusinessLtd-Profile.pdf" class="btn-gold">Download ZABusinessLtd-Profile.pdf</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Action & Metadata Column -->
+        <aside class="side-stack">
+          <div class="side-card">
+            <h2>Download Dossier</h2>
+            <p>Shareable buyer-ready PDF covering factory units, trim lines, and compliance standards.</p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" download="ZABusinessLtd-Profile.pdf" class="btn-gold" style="justify-content:center;">
+                Download PDF Profile
+              </a>
+              <button type="button" class="btn-outline" style="justify-content:center;" onclick="openModal()">
+                Request Custom Sample Deck
+              </button>
+            </div>
+          </div>
+
+          <div class="side-card">
+            <h2>Document Details</h2>
+            <ul class="meta-list">
+              <li><span class="meta-key">Entity</span><span class="meta-val">Z. A. Business Ltd.</span></li>
+              <li><span class="meta-key">File Name</span><span class="meta-val">ZABusinessLtd-Profile.pdf</span></li>
+              <li><span class="meta-key">Format</span><span class="meta-val">Portable Document (PDF)</span></li>
+              <li><span class="meta-key">Corporate Desk</span><span class="meta-val">Niketon, Gulshan-1, Dhaka</span></li>
+              <li><span class="meta-key">Production Units</span><span class="meta-val">Narayanganj &amp; Khilgaon</span></li>
+              <li><span class="meta-key">Direct Email</span><span class="meta-val"><a href="mailto:info@zablbd.com" style="color:var(--gold-light);text-decoration:none;">info@zablbd.com</a></span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>About Z. A. Business Ltd.</h4>
+        <p>Garments accessories manufacturer supplying belts, twill tape, drawstring, draw cord, elastic, leather badge, tassel, bow, woven labels &amp; paper items.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Corporate Location</h4>
+        <p>House # 69 (3rd Floor), Road # 08, Block # D, Niketon, Gulshan-1, Dhaka-1212, Bangladesh.</p>
+        <p><a href="mailto:info@zablbd.com" style="color:var(--gold-light);text-decoration:none;">info@zablbd.com</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Factory Units</h4>
+        <p><strong>Unit 1:</strong> Plot-270, Sector-07, Tushardhara, Kutubpur, Fatullah, Narayanganj-1421</p>
+        <p><strong>Unit 2:</strong> 6/1, Trimohoni Matbor Bari More, Khilgaon, Dhaka-1219</p>
+      </div>
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About Company</a></li>
+          <li><a href="sustainability.html">Sustainability</a></li>
+          <li><a href="profile.html">Business Profile</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 All rights reserved by <strong>Z. A Business Ltd.</strong></div>
+  </footer>
+
+  <div class="modal-backdrop" id="quoteModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 style="font-family:var(--serif);font-size:2rem;color:var(--gold-light);margin-bottom:6px;">Request Sample / Quote</h3>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:18px;">Need updated pricing, lab-dip specs, or compliance certificates alongside the PDF?</p>
+      <form onsubmit="event.preventDefault(); showToast('Quote request sent.'); closeModal();">
+        <div class="form-group"><label>Company Name</label><input type="text" required placeholder="e.g., Nord Apparel" /></div>
+        <div class="form-group"><label>Work Email</label><input type="email" required placeholder="buyer@company.com" /></div>
+        <div class="form-group"><label>Requirements</label><textarea rows="3" placeholder="Trims, quantities, target delivery..."></textarea></div>
+        <button type="submit" class="btn-gold" style="width:100%;justify-content:center;">Send Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">PDF link copied to clipboard.</div>
+
+  <script>
+    const PDF_URL = "https://zablbd.com/ZABusinessLtd-Profile.pdf";
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyPdfLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PDF_URL).then(() => showToast("PDF link copied to clipboard."));
+      } else {
+        showToast(PDF_URL);
+      }
+    }
+
+    // Mobile browsers often ignore inline PDF iframes; show clean fallback card on narrow viewports
+    const pdfFrame = document.getElementById("pdfFrame");
+    const viewerFallback = document.getElementById("viewerFallback");
+    function syncViewerMode() {
+      const isMobile = window.matchMedia("(max-width: 768px)").matches;
+      pdfFrame.style.display = isMobile ? "none" : "block";
+      viewerFallback.classList.toggle("show", isMobile);
+    }
+    window.addEventListener("resize", syncViewerMode);
+    syncViewerMode();
+
+    function openModal() { document.getElementById("quoteModal").classList.add("open"); }
+    function closeModal() { document.getElementById("quoteModal").classList.remove("open"); }
+
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("za-theme", next); } catch (e) {}
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("open");
+      menuToggle.classList.toggle("open", isOpen);
+    });
+
+    const canvas = document.getElementById("threadCanvas");
+    const ctx = canvas.getContext("2d");
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    let t = 0;
+    function drawThreads() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#C9A86A";
+      ctx.lineWidth = 0.6;
+      const gap = 85;
+      for (let x = 0; x < canvas.width + gap; x += gap) {
+        ctx.beginPath();
+        for (let y = 0; y <= canvas.height; y += 36) {
+          const offset = Math.sin(y * 0.006 + t + x * 0.01) * 7;
+          if (y === 0) ctx.moveTo(x + offset, y);
+          else ctx.lineTo(x + offset, y);
+        }
+        ctx.stroke();
+      }
+      t += 0.008;
+      requestAnimationFrame(drawThreads);
+    }
+    drawThreads();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "brand": {
+    "logo": "https://zablbd.com/uploads/header/logo_1733988898_5.png",
+    "favicon": "https://zablbd.com/uploads/header/fav_1733735302.jpg",
+    "pdf": "./assets/docs/ZABusinessLtd-Profile.pdf"
+  },
+  "products": [
+    { "id": 1, "category": "Woven Label", "title": "Woven Label — 30", "img": "https://zablbd.com/uploads/product/30.jpg" },
+    { "id": 2, "category": "Care Label", "title": "Care Label — 09", "img": "https://zablbd.com/uploads/product/9.jpg" },
+    { "id": 3, "category": "Hangtag", "title": "Hangtag — 13", "img": "https://zablbd.com/uploads/product/13.jpg" },
+    { "id": 4, "category": "Elastic", "title": "Elastic — 05", "img": "https://zablbd.com/uploads/product/5.jpg" },
+    { "id": 5, "category": "Drawstring", "title": "Drawstring — 17", "img": "https://zablbd.com/uploads/product/17.jpg" },
+    { "id": 6, "category": "Price Tag", "title": "Price Tag — 21", "img": "https://zablbd.com/uploads/product/product_1735381474_21.png" }
+  ]
+}

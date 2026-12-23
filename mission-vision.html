@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Z. A. Business Ltd. - Mission &amp; Vision</title>
+  <meta name="description" content="Built on Quality. Driven by Purpose. Explore the Mission, Vision, and core values of Z. A. Business Ltd., an RMG accessories manufacturer in Bangladesh.">
+  <link rel="shortcut icon" type="image/x-icon" href="https://zablbd.com/uploads/header/fav_1733735302.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-obsidian: #0B0C0E;
+      --bg-surface: #121418;
+      --bg-card: #16191F;
+      --gold: #C9A86A;
+      --gold-light: #E2C992;
+      --text-main: #F5F2EB;
+      --text-muted: #9FA3AD;
+      --border: rgba(201, 168, 106, 0.18);
+      --header-bg: rgba(11, 12, 14, 0.92);
+      --shadow-elevated: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg-obsidian: #F7F5F0;
+      --bg-surface: #EFEBE2;
+      --bg-card: #FFFFFF;
+      --gold: #8A6A2E;
+      --gold-light: #7A5C25;
+      --text-main: #16181D;
+      --text-muted: #5A5F6B;
+      --border: rgba(138, 106, 46, 0.22);
+      --header-bg: rgba(247, 245, 240, 0.94);
+      --shadow-elevated: 0 18px 40px rgba(22, 24, 29, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    #gold-thread-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .site-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top utility bar */
+    .sub-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .sub-header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .sub-header a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link,
+    .nav-btn {
+      background: none;
+      border: 0;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 12px 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active,
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--gold);
+    }
+
+    .dropdown-panel,
+    .mega-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-elevated);
+      padding: 14px;
+      z-index: 80;
+    }
+
+    .dropdown-panel {
+      min-width: 235px;
+    }
+
+    .mega-panel {
+      width: 540px;
+      left: -130px;
+    }
+
+    .nav-item.open > .dropdown-panel,
+    .nav-item.open > .mega-panel {
+      display: block;
+    }
+
+    .dropdown-panel a {
+      display: block;
+      padding: 8px 10px;
+      color: var(--text-main);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .dropdown-panel a:hover {
+      background: var(--bg-surface);
+      color: var(--gold);
+    }
+
+    .mega-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mega-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .mega-link:hover {
+      background: var(--bg-surface);
+      color: var(--gold);
+    }
+
+    .mega-link img {
+      width: 30px;
+      height: 30px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #0B0C0E;
+      border: 0;
+      font-weight: 600;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      color: #0B0C0E;
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Hero Section */
+    .page-hero {
+      padding: 84px 0 64px;
+      border-bottom: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(11, 12, 14, 0.78), var(--bg-obsidian)),
+        url("https://zablbd.com/uploads/page/banner_1733825316_24.jpg") center / cover no-repeat;
+    }
+
+    [data-theme="light"] .page-hero {
+      background:
+        linear-gradient(180deg, rgba(247, 245, 240, 0.88), var(--bg-obsidian)),
+        url("https://zablbd.com/uploads/page/banner_1733825316_24.jpg") center / cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .page-hero h1 {
+      font-size: clamp(38px, 5.2vw, 60px);
+      line-height: 1.06;
+      margin-bottom: 16px;
+    }
+
+    .hero-subheadline {
+      color: var(--text-muted);
+      font-size: clamp(16px, 1.8vw, 19px);
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .breadcrumb {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .breadcrumb a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    /* Main Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 3.6vw, 42px);
+      line-height: 1.12;
+      color: var(--gold-light);
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 540px;
+    }
+
+    /* Mission & Vision Two-Column Cards */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .mv-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mv-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(201, 168, 106, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    .mv-card h2 {
+      font-size: 32px;
+      color: var(--text-main);
+    }
+
+    .mv-statement {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1.5;
+    }
+
+    .mv-card p:last-child {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Visual Showcase Row */
+    .showcase-card {
+      margin-top: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+    }
+
+    .showcase-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-body {
+      padding: 28px 32px;
+    }
+
+    .showcase-body h3 {
+      font-size: 28px;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .showcase-body p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* What Guides Us 4-Card Grid */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(201, 168, 106, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .guide-card h3 {
+      font-size: 24px;
+      color: var(--text-main);
+    }
+
+    .guide-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Bottom CTA Banner */
+    .cta-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .cta-copy {
+      max-width: 740px;
+    }
+
+    .cta-copy h2 {
+      font-size: clamp(28px, 3.5vw, 38px);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .cta-copy p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .cta-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .cta-meta a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 58px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 28px;
+    }
+
+    .footer-col h4 {
+      font-size: 22px;
+      margin-bottom: 14px;
+      color: var(--gold-light);
+    }
+
+    .footer-col p,
+    .footer-col a {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Quote Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 1080px) {
+      .guides-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .mv-grid,
+      .showcase-card,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mega-panel {
+        position: static;
+        width: 100%;
+      }
+
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 20px;
+      }
+
+      .nav-list.open {
+        display: flex;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .guides-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-logo span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gold-thread-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    <!-- Sub-header -->
+    <div class="sub-header">
+      <div class="container sub-header-inner">
+        <div>Support: <a href="tel:+8801717920828">+880 1717 920 828</a> &middot; <a href="mailto:info@zablbd.com">info@zablbd.com</a></div>
+        <div>Corporate Office: House # 69 (3rd Floor), Road # 08, Block # D, Niketon, Gulshan-1, Dhaka</div>
+      </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-logo" href="#top">
+          <img src="https://zablbd.com/uploads/header/logo_1733988898_5.png" alt="Z. A. Business Ltd. logo" onerror="this.style.display='none'">
+          <span>Z. A. Business Ltd.</span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-list" id="navList">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item">
+              <button class="nav-btn active" type="button" data-toggle="aboutMenu">About Us <i class="fas fa-chevron-down" style="font-size:11px;"></i></button>
+              <div class="dropdown-panel" id="aboutMenu">
+                <a href="about-us.html">About Z. A. Business Ltd.</a>
+                <a href="why-zabl.html">Why Z. A. Business Ltd.</a>
+                <a href="mission-vision.html">Mission &amp; Vision</a>
+                <a href="managements.html">Management Board</a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <button class="nav-btn" type="button" data-toggle="productsMega">Our Products <i class="fas fa-chevron-down" style="font-size:11px;"></i></button>
+              <div class="mega-panel" id="productsMega">
+                <div class="mega-grid">
+                  <a class="mega-link" href="product-details.html?cat=11"><img src="https://zablbd.com/uploads/category/category_1735449371_11.jpg" alt="Woven Label">Woven Label</a>
+                  <a class="mega-link" href="product-details.html?cat=10"><img src="https://zablbd.com/uploads/category/category_1735449425_10.jpg" alt="Care Label">Care Label</a>
+                  <a class="mega-link" href="product-details.html?cat=9"><img src="https://zablbd.com/uploads/category/category_1735449466_9.jpg" alt="Hangtag">Hangtag</a>
+                  <a class="mega-link" href="product-details.html?cat=8"><img src="https://zablbd.com/uploads/category/category_1735449489_8.png" alt="Price tag">Price tag</a>
+                  <a class="mega-link" href="product-details.html?cat=7"><img src="https://zablbd.com/uploads/category/category_1735449527_7.jpg" alt="Barcode striker">Barcode striker</a>
+                  <a class="mega-link" href="product-details.html?cat=6"><img src="https://zablbd.com/uploads/category/category_1735449546_6.jpg" alt="Elastic">Elastic</a>
+                  <a class="mega-link" href="product-details.html?cat=5"><img src="https://zablbd.com/uploads/category/category_1735449576_5.jpg" alt="Drawstring">Drawstring</a>
+                  <a class="mega-link" href="product-details.html?cat=4"><img src="https://zablbd.com/uploads/category/category_1735449606_4.jpg" alt="Draw cord">Draw cord</a>
+                  <a class="mega-link" href="product-details.html?cat=3"><img src="https://zablbd.com/uploads/category/category_1735449639_3.jpg" alt="Twill tape">Twill tape</a>
+                  <a class="mega-link" href="product-details.html?cat=2"><img src="https://zablbd.com/uploads/category/category_1735449661_2.jpg" alt="Belt">Belt</a>
+                  <a class="mega-link" href="product-details.html?cat=1"><img src="https://zablbd.com/uploads/category/category_1735449687_1.jpg" alt="Leather badge">Leather badge</a>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#mission-vision">Mission &amp; Vision</a></li>
+            <li class="nav-item"><a class="nav-link" href="#what-guides-us">What Guides Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact-cta">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn" type="button" id="themeToggle" aria-label="Toggle dark or light theme">
+            <i class="fas fa-adjust"></i><span id="themeLabel">Dark</span>
+          </button>
+          <button class="icon-btn btn-gold" type="button" data-open-quote>Request Quote</button>
+          <button class="icon-btn mobile-toggle" type="button" id="mobileToggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="page-hero">
+        <div class="container hero-content">
+          <div class="eyebrow">Purpose &amp; Direction</div>
+          <h1>Built on Quality. Driven by Purpose.</h1>
+          <p class="hero-subheadline">Delivering reliable, sustainable garment accessories that help global apparel brands move from concept to finished product with confidence.</p>
+          <div class="breadcrumb"><a href="index.html">Home</a> &rarr; Mission &amp; Vision</div>
+        </div>
+      </section>
+
+      <!-- Mission & Vision Two-Column Section -->
+      <section class="section" id="mission-vision">
+        <div class="container">
+          <div class="mv-grid">
+            <article class="mv-card">
+              <div class="mv-icon" aria-hidden="true"><i class="fas fa-bullseye"></i></div>
+              <h2>Our Mission</h2>
+              <p class="mv-statement">To manufacture high-quality garment accessories through innovation, sustainable practices, and dependable service.</p>
+              <p>We support the ready-made garment (RMG) industry with precision-crafted trims and labels&mdash;ranging from woven and care labels to hangtags, elastic, draw cords, and leather badges. By maintaining strict quality control, ethical manufacturing standards, and responsive lead times, we aim to build long-term partnerships with every brand and factory we serve.</p>
+            </article>
+
+            <article class="mv-card">
+              <div class="mv-icon" aria-hidden="true"><i class="fas fa-compass"></i></div>
+              <h2>Our Vision</h2>
+              <p class="mv-statement">To become a globally trusted leader in garment accessories by setting benchmarks in quality, sustainability, and customer-first manufacturing.</p>
+              <p>We envision an apparel supply chain where every small detail makes a lasting impact&mdash;combining modern production efficiency with environmentally responsible materials and practices to reduce our ecological footprint.</p>
+            </article>
+          </div>
+
+          <div class="showcase-card">
+            <img src="https://zablbd.com/uploads/page/page_1735041872_24.jpg" alt="Z. A. Business Ltd. garment accessories craftsmanship" width="100%" onerror="this.src='https://zablbd.com/uploads/page/banner_1733825316_24.jpg'">
+            <div class="showcase-body">
+              <div class="eyebrow">RMG Trim Craftsmanship</div>
+              <h3>Precision From First Sample to Bulk Dispatch</h3>
+              <p>Whether developing custom woven labels, compliant care instructions, durable elastic tapes, or embossed leather badges, our teams align technical accuracy with responsible production.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What Guides Us 4-Card Grid -->
+      <section class="section" id="what-guides-us" style="padding-top: 12px;">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Core Standards</div>
+              <h2>What Guides Us</h2>
+            </div>
+            <p>Four operational pillars that shape every trim specification, compliance check, and client partnership.</p>
+          </div>
+
+          <div class="guides-grid">
+            <article class="guide-card">
+              <div class="guide-icon" aria-hidden="true"><i class="fas fa-award"></i></div>
+              <h3>Uncompromising Quality</h3>
+              <p>Consistent finishing, accurate branding, and strict inspection at every production stage.</p>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-icon" aria-hidden="true"><i class="fas fa-leaf"></i></div>
+              <h3>Sustainability &amp; Ethics</h3>
+              <p>Responsible sourcing, safe factory operations, and continuous efforts to minimize environmental impact.</p>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-icon" aria-hidden="true"><i class="fas fa-sliders-h"></i></div>
+              <h3>Innovation &amp; Precision</h3>
+              <p>Modern production techniques tailored to evolving global fashion and compliance standards.</p>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-icon" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+              <h3>Partnership &amp; Reliability</h3>
+              <p>Transparent communication, competitive pricing, and on-time delivery built for long-term growth.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA Banner -->
+      <section class="section" id="contact-cta" style="padding-top: 12px;">
+        <div class="container">
+          <div class="cta-banner">
+            <div class="cta-copy">
+              <div class="eyebrow">Start a Conversation</div>
+              <h2>Ready to upgrade your garment trims and labels?</h2>
+              <p>Connect with our team to request samples, discuss custom specifications, or get a quick quote for your next order.</p>
+              <div class="cta-meta">
+                <span><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:6px;"></i>Corporate Office: Niketon, Gulshan-1, Dhaka</span>
+                <span><i class="fas fa-envelope" style="color:var(--gold);margin-right:6px;"></i>Email: <a href="mailto:info@zablbd.com">info@zablbd.com</a></span>
+                <span><i class="fas fa-phone" style="color:var(--gold);margin-right:6px;"></i>Phone: <a href="tel:+8801717920828">+880 1717 920 828</a></span>
+              </div>
+            </div>
+            <div class="cta-actions">
+              <a class="icon-btn btn-gold" href="contact-us.html">Contact Us</a>
+              <button class="icon-btn" type="button" data-open-quote>Request Quote</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4-Column Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>About Z. A. Business Ltd.</h4>
+            <p>Z. A. Business Ltd. is a garments accessories manufacturer supplying belts, twill tape, drawstring, draw cord, elastic, leather badge, tassel, bow, woven labels, and paper items.</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Corporate Location</h4>
+            <p>House # 69 (3rd Floor), Road # 08, Block # D, Niketon, Gulshan-1, Dhaka-1212, Bangladesh.</p>
+            <p style="margin-top:8px;">
+              <a href="mailto:info@zablbd.com">info@zablbd.com</a><br>
+              <a href="tel:+8801717920828">+880 1717 920 828</a>
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Factories</h4>
+            <p><strong>Fatullah, Narayanganj:</strong> Plot-270, Sector-07, Tushardhara, Vuigar, Kutubpur, Fatullah, Narayanganj-1421, Bangladesh</p>
+            <p style="margin-top:8px;"><strong>Khilgaon, Dhaka:</strong> 6/1, Trimohoni Matbor Bari More, Khilgaon, Dhaka-1219, Bangladesh</p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Useful Links</h4>
+            <ul class="footer-links">
+              <li><a href="about-us.html">About Company</a></li>
+              <li><a href="why-zabl.html">Why Z. A. Business Ltd.</a></li>
+              <li><a href="mission-vision.html">Mission &amp; Vision</a></li>
+              <li><a href="managements.html">Management Board</a></li>
+              <li><a href="sustainability.html">Sustainability</a></li>
+              <li><a href="https://zablbd.com/ZABusinessLtd-Profile.pdf" target="_blank" rel="noopener">Business Profile</a></li>
+              <li><a href="contact-us.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 All rights reserved by <strong>Z. A. Business Ltd.</strong></span>
+          <span>
+            <a href="https://wa.me/8801632891525?text=Hello%2C%20Anybody%20can%20assist%20me%3F" target="_blank" rel="noopener" style="color:var(--gold-light);">
+              <i class="fab fa-whatsapp" style="margin-right:5px;"></i>WhatsApp: +88 01632 891525
+            </a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Request Quote Modal -->
+  <div class="modal-backdrop" id="quoteModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+      <div class="modal-head">
+        <h3 id="quoteTitle" style="font-size:26px;color:var(--gold-light);">Request Quote</h3>
+        <button class="icon-btn" type="button" id="closeQuoteModal" aria-label="Close modal"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="quoteForm">
+        <div class="field">
+          <label for="qCompany">Company / Brand Name</label>
+          <input id="qCompany" name="company" type="text" required>
+        </div>
+        <div class="field">
+          <label for="qEmail">Work Email</label>
+          <input id="qEmail" name="email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="qItem">Accessory Category</label>
+          <select id="qItem" name="category">
+            <option>Woven Label</option>
+            <option>Care Label</option>
+            <option>Hangtag</option>
+            <option>Barcode striker</option>
+            <option>Elastic / Drawstring / Twill tape</option>
+            <option>Belt / Leather badge</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qNotes">Quantity &amp; Specs</label>
+          <textarea id="qNotes" name="notes" rows="3" required></textarea>
+        </div>
+        <button class="icon-btn btn-gold" type="submit">Submit Inquiry</button>
+        <div class="status-msg" id="quoteStatus" role="status"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Theme switcher with persistence
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const savedTheme = localStorage.getItem('za-theme') || 'dark';
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem('za-theme', theme);
+        themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+      }
+
+      applyTheme(savedTheme);
+      themeToggle.addEventListener('click', function () {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      // Dropdown & Mega Menu toggle
+      document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const item = btn.closest('.nav-item');
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.nav-item.open').forEach(function (nav) {
+            nav.classList.remove('open');
+          });
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.nav-item.open').forEach(function (nav) {
+          nav.classList.remove('open');
+        });
+      });
+
+      // Mobile navigation drawer toggle
+      const navList = document.getElementById('navList');
+      document.getElementById('mobileToggle').addEventListener('click', function () {
+        navList.classList.toggle('open');
+      });
+
+      // Quote modal controls
+      const quoteModal = document.getElementById('quoteModal');
+      document.querySelectorAll('[data-open-quote]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          quoteModal.classList.add('open');
+          quoteModal.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      function closeModal() {
+        quoteModal.classList.remove('open');
+        quoteModal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('closeQuoteModal').addEventListener('click', closeModal);
+      quoteModal.addEventListener('click', function (e) {
+        if (e.target === quoteModal) closeModal();
+      });
+
+      document.getElementById('quoteForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        document.getElementById('quoteStatus').textContent =
+          'Inquiry recorded locally. Connect this form to your backend or email handler to send live quotes.';
+      });
+
+      // Subtle gold thread canvas animation
+      const canvas = document.getElementById('gold-thread-canvas');
+      if (canvas && canvas.getContext) {
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let phase = 0;
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          ctx.strokeStyle = root.getAttribute('data-theme') === 'dark'
+            ? 'rgba(201, 168, 106, 0.22)'
+            : 'rgba(138, 106, 46, 0.18)';
+          ctx.lineWidth = 1;
+
+          for (let i = 0; i < 4; i++) {
+            ctx.beginPath();
+            for (let x = 0; x <= width; x += 28) {
+              const y = height * 0.25 + i * 110 + Math.sin(x * 0.004 + phase + i) * 26;
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+          }
+
+          phase += 0.008;
+          requestAnimationFrame(draw);
+        }
+
+        draw();
+      }
+    })();
+  </script>
+</body>
+</html>
